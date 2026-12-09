@@ -11,16 +11,17 @@
                 <page
                     name="Alias"
                     string="Alias"
-                    invisible="product_variant_count &lt;= 1"
+                    attrs="{'invisible': [('product_variant_count', '&lt;=', 1)]}"
                 >
                     <field
                         name="product_alias_ids"
                         context="{'default_product_tmpl_id': id}"
                     >
-                        <list editable="bottom">
+                        <tree editable="bottom">
                             <field name="name" />
                             <field name="attribute_value_ids" widget="many2many_tags" />
-                        </list>
+                            <field name="available_attribute_value_ids" invisible="1" />
+                        </tree>
                     </field>
                 </page>
             </xpath>
